@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-060626-DEC9-PathDoubleBlowUpStateTransferClassification",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine all admissible triples of integers $t,r,u$ for which pretty good state transfer (PGST) occurs between the two copies of vertex $u$ in the double blow-up of the path $P_n$, where\n\n$$n=2^t r-1,\\qquad t\\ge 2,\\qquad r\\text{ is an odd prime},\\qquad 1\\le u\\le n,\\qquad 2^{t-1}\\mid u.$$\n\nLet $B$ denote this double blow-up and $A_B$ its adjacency matrix. The fixed TrureTuring dossier proposes the following arithmetic answer to the authors' classification question. Prove or disprove the proposed equivalence uniformly over every admissible triple.\n\n$$\\left(\\exists s:\\mathbb N\\to\\mathbb R,\\;\\lim_{k\\to\\infty}\\left|\\bigl(\\exp(i s(k) A_B)\\bigr)_{(0,u),(1,u)}\\right|=1\\right)\\iff 2^t\\mid u.$$\n\nThe sufficiency and necessity of this divisibility condition together would give the complete set of requested parameters and vertices.",
+          "title": "Classification of pretty good state transfer in double blow-ups of paths",
+          "value": "A uniform necessary and sufficient arithmetic condition would classify pretty good state transfer at every eligible pair of twin vertices in the remaining path family identified by the authors. The target formalizes the dossier's proposed divisibility criterion with the adjacency matrix and quantum walk from the paper."
+        },
+        "zh": {
+          "statement": "确定所有满足条件的整数三元组 $t,r,u$，使得路径图 $P_n$ 的二重吹胀图中顶点 $u$ 的两个副本之间发生近完美态转移（PGST），其中\n\n$$n=2^t r-1,\\qquad t\\ge 2,\\qquad r\\text{ 为奇素数},\\qquad 1\\le u\\le n,\\qquad 2^{t-1}\\mid u.$$\n\n记二重吹胀图为 $B$，其邻接矩阵为 $A_B$。固定的 TrureTuring 档案记录了针对原作者分类问题的如下算术候选答案。请对每个满足上述条件的三元组统一证明或否证以下等价关系。\n\n$$\\left(\\exists s:\\mathbb N\\to\\mathbb R,\\;\\lim_{k\\to\\infty}\\left|\\bigl(\\exp(i s(k) A_B)\\bigr)_{(0,u),(1,u)}\\right|=1\\right)\\iff 2^t\\mid u.$$\n\n这一整除条件的充分性和必要性合起来即给出所求全部参数与顶点的分类。",
+          "title": "路径图二重吹胀中近完美态转移的参数分类",
+          "value": "统一的算术充要条件将分类原作者指出的剩余路径图族中每一对符合资格的孪生顶点的近完美态转移。形式化目标采用原文的邻接矩阵和量子游走，并表达固定档案记载的候选整除判据。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bikash Bhattacharjya",
+          "Hermie Monterde",
+          "Hiranmoy Pal"
+        ],
+        "locator": "Section Twelve, page thirteen, second question in the paragraph on the path conjecture.",
+        "path": "README.md",
+        "prior_credit": "Bhattacharjya, Monterde and Pal posed the classification question. The arithmetic candidate and finite comparisons are credited to the TrureTuring dossier, which attributes the candidate to its search seat and reports exact parity tests on fifty-four vertices. The fixed TrureTuring theorem refutes the preceding conjecture by a single admissible instance. The dossier records that the uniform classification proof is missing from the delivered declarations.",
+        "revision": "1bb7ebb16b80fcd6fed0246d08a11db1015df71b",
+        "sha256": "d705878d9ca68a99040bb918953fff1347273ade74a482fcb7f6102573cfc901"
+      },
+      "state": "preparing",
+      "target_digest": "bd10fafd6da5fff24fa4eb52e2b2bca72d2ce08f4ade307ccec1b64ff48aeb28"
+    }
+  }
 }
