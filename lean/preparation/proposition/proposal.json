@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Determine all admissible triples of integers $t,r,u$ for which pretty good state transfer (PGST) occurs between the two copies of vertex $u$ in the double blow-up of the path $P_n$, where\n\n$$n=2^t r-1,\\qquad t\\ge 2,\\qquad r\\text{ is an odd prime},\\qquad 1\\le u\\le n,\\qquad 2^{t-1}\\mid u.$$",
+      "id": "path-parameters",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ t r : ℕ, 2 ≤ t → r.Prime → Odd r →\n    let n := 2 ^ t * r - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$n=2^t r-1,\\qquad t\\ge 2,\\qquad r\\text{ is an odd prime},\\qquad 1\\le u\\le n,\\qquad 2^{t-1}\\mid u.$$",
+      "id": "vertex-eligibility",
+      "lean_fragment": "    ∀ u : Fin n, 2 ^ (t - 1) ∣ u.val + 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The path $P_n$ has vertex set $\\{1,\\ldots,n\\}$, with an edge between consecutive integers. The double blow-up $B$ has vertex set $\\{0,1\\}\\times\\{1,\\ldots,n\\}$, and $(a,v)$ and $(b,w)$ are adjacent exactly when $|v-w|=1$. Its adjacency matrix has entries equal to one on adjacent pairs and zero otherwise.",
+      "id": "double-blow-up-adjacency",
+      "lean_fragment": "      let A : Matrix (Fin 2 × Fin n) (Fin 2 × Fin n) ℂ :=\n        fun p q =>\n          if p.2.val + 1 = q.2.val ∨ q.2.val + 1 = p.2.val then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\left(\\exists s:\\mathbb N\\to\\mathbb R,\\;\\lim_{k\\to\\infty}\\left|\\bigl(\\exp(i s(k) A_B)\\bigr)_{(0,u),(1,u)}\\right|=1\\right)\\iff 2^t\\mid u.$$\n\nThe sufficiency and necessity of this divisibility condition together would give the complete set of requested parameters and vertices.\n\n## Source or original work\n\nBikash Bhattacharjya, Hermie Monterde and Hiranmoy Pal, Quantum walks on blow-up graphs, Journal of Physics A: Mathematical and Theoretical, volume 57, article 335303 (2024). Section Twelve, page thirteen, second question in the paragraph on the path conjecture. Fixed arXiv version two.\n\n## Definitions and assumptions\n\nThe path $P_n$ has vertex set $\\{1,\\ldots,n\\}$, with an edge between consecutive integers. The double blow-up $B$ has vertex set $\\{0,1\\}\\times\\{1,\\ldots,n\\}$, and $(a,v)$ and $(b,w)$ are adjacent exactly when $|v-w|=1$. Its adjacency matrix has entries equal to one on adjacent pairs and zero otherwise. The continuous-time quantum walk is $U_B(s)=\\exp(isA_B)$ for real $s$, where $i$ is the imaginary unit. PGST is the existence of a sequence of real times along which the modulus of the indicated transition entry tends to one. All vertex labels use the source's one-based convention. The divisibility by $2^{t-1}$ is a hypothesis, and the divisibility by $2^t$ is the proposed classification condition.",
+      "id": "real-time-transfer-limit",
+      "lean_fragment": "      (∃ τ : ℕ → ℝ,\n        Filter.Tendsto\n          (fun k => ‖NormedSpace.exp ((-(τ k)) • ((-Complex.I) • A)) (0, u) (1, u)‖)\n          Filter.atTop (nhds (1 : ℝ))) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $B$ denote this double blow-up and $A_B$ its adjacency matrix. The fixed TrureTuring dossier proposes the following arithmetic answer to the authors' classification question. Prove or disprove the proposed equivalence uniformly over every admissible triple.\n\n$$\\left(\\exists s:\\mathbb N\\to\\mathbb R,\\;\\lim_{k\\to\\infty}\\left|\\bigl(\\exp(i s(k) A_B)\\bigr)_{(0,u),(1,u)}\\right|=1\\right)\\iff 2^t\\mid u.$$\n\nThe sufficiency and necessity of this divisibility condition together would give the complete set of requested parameters and vertices.",
+      "id": "candidate-equivalence",
+      "lean_fragment": "          Filter.atTop (nhds (1 : ℝ))) ↔\n        2 ^ t ∣ u.val + 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1bb7ebb16b80fcd6fed0246d08a11db1015df71b",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the proposed necessary and sufficient condition for every admissible path and vertex. The lower power of two sets eligibility. Divisibility of the vertex label by the next power of two is the proposed criterion for pretty good state transfer between its two copies.",
+      "credit": "Bikash Bhattacharjya, Hermie Monterde and Hiranmoy Pal posed the follow-up in the first arXiv version of their paper in 2023 and restated it in the second version in 2024. The TrureTuring dossier credits its search contributor with the candidate and records exact finite comparisons. The fixed formal refutation settles the preceding conjecture through the fourth vertex of the eleven-vertex path.",
+      "motivation": "The paper isolates a family of paths for which the earlier results leave pretty good state transfer unresolved at eligible vertices. An arithmetic classification would determine exactly which pairs of copies admit transfer throughout that family.",
+      "statement": "Determine all admissible triples of integers $t,r,u$ for which pretty good state transfer (PGST) occurs between the two copies of vertex $u$ in the double blow-up of the path $P_n$, where\n\n$$n=2^t r-1,\\qquad t\\ge 2,\\qquad r\\text{ is an odd prime},\\qquad 1\\le u\\le n,\\qquad 2^{t-1}\\mid u.$$\n\nLet $B$ denote this double blow-up and $A_B$ its adjacency matrix. The fixed TrureTuring dossier proposes the following arithmetic answer to the authors' classification question. Prove or disprove the proposed equivalence uniformly over every admissible triple.\n\n$$\\left(\\exists s:\\mathbb N\\to\\mathbb R,\\;\\lim_{k\\to\\infty}\\left|\\bigl(\\exp(i s(k) A_B)\\bigr)_{(0,u),(1,u)}\\right|=1\\right)\\iff 2^t\\mid u.$$\n\nThe sufficiency and necessity of this divisibility condition together would give the complete set of requested parameters and vertices.",
+      "title": "Classification of pretty good state transfer in double blow-ups of paths"
+    },
+    "zh": {
+      "contribution": "Lean 目标对每条合格路径和每个合格顶点陈述候选充要条件。顶点编号须能被较低的二次幂整除才纳入讨论。能被再高一阶的二次幂整除是两个副本间发生近完美态转移的候选判据。",
+      "credit": "Bikash Bhattacharjya、Hermie Monterde 和 Hiranmoy Pal 在二〇二三年的 arXiv 第一版提出后续问题，并在二〇二四年的第二版重述。TrureTuring 档案将候选判据归功于其搜索贡献者，并记录有限范围的精确比较。固定形式化否证使用十一顶点路径图的第四个顶点，解决了前一条猜想。",
+      "motivation": "论文的已有结果留下了一族路径图，其中合格顶点的两个副本之间是否发生近完美态转移有待分类。统一的算术判据将确定这族路径图中所有发生转移的顶点。",
+      "statement": "确定所有满足条件的整数三元组 $t,r,u$，使得路径图 $P_n$ 的二重吹胀图中顶点 $u$ 的两个副本之间发生近完美态转移（PGST），其中\n\n$$n=2^t r-1,\\qquad t\\ge 2,\\qquad r\\text{ 为奇素数},\\qquad 1\\le u\\le n,\\qquad 2^{t-1}\\mid u.$$\n\n记二重吹胀图为 $B$，其邻接矩阵为 $A_B$。固定的 TrureTuring 档案记录了针对原作者分类问题的如下算术候选答案。请对每个满足上述条件的三元组统一证明或否证以下等价关系。\n\n$$\\left(\\exists s:\\mathbb N\\to\\mathbb R,\\;\\lim_{k\\to\\infty}\\left|\\bigl(\\exp(i s(k) A_B)\\bigr)_{(0,u),(1,u)}\\right|=1\\right)\\iff 2^t\\mid u.$$\n\n这一整除条件的充分性和必要性合起来即给出所求全部参数与顶点的分类。",
+      "title": "路径图二重吹胀中近完美态转移的参数分类"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-060626-DEC9-PathDoubleBlowUpStateTransferClassification",
+  "review_scope": {
+    "boundary_cases": "指数二和素数三均被覆盖。路径至少十一顶点，两个自然数减法与原算式一致。两个端点仍在图的顶点范围内，各自依整除资格接受筛选。",
+    "correspondence": {
+      "conclusion": "对每个合格顶点，近完美态转移与其一基标签被较高的二次幂整除同时成立或同时不成立。",
+      "correspondence": "把原问按每个合格顶点的转移行为读作参数分类。冻结题使用固定档案的候选答案，把分类具体化为有双向证明义务的闭命题。",
+      "definitions": "按原文的一基编号构造路径，给每个顶点两份独立副本，按底图邻接取复矩阵，再定义实数时刻的量子游走与转移矩阵元的模。",
+      "hypotheses": "指数至少为二，乘数为奇素数。路径长度由指数和乘数给定。顶点的一基标签限于路径范围，并须被较低的二次幂整除。",
+      "reviewer": "site-review-N3SAEl9UxJ0jciM0rp9Hj9wbUlbjppKtkkA_M87AN_A",
+      "scope": "范围限于原作者独立提出的路径分类后续问。固定反例已触发该后续问。候选成立可给出逐顶点完整分类，候选若被否证仍需确定正确判据。",
+      "source_statement": "三位作者在二〇二三年第一版第十八页提出前一猜想若为假时的路径分类问题，并在二〇二四年第二版第十三页重述。"
+    },
+    "dependencies": "目标仅导入 Mathlib。原文关于量子游走、吹胀和路径编号的定义直接映射到目标。原文谱判据与固定档案作为对应依据。",
+    "domains": "自然数刻画具有原文下界的指数与奇素数，有限索引加一刻画一基顶点。时间序列从自然数到实数，矩阵条目在复数中。",
+    "nonvacuity": "指数二、素数三时有十一顶点，标签二和四均满足资格。标签四满足候选条件，并且固定否证中的见证在此顶点发生转移。",
+    "preparer": "site-publication-1bb7ebb16b80fcd6fed0246d08a11db1015df71b",
+    "reviewer": "site-review-N3SAEl9UxJ0jciM0rp9Hj9wbUlbjppKtkkA_M87AN_A",
+    "source_sha256": "d705878d9ca68a99040bb918953fff1347273ade74a482fcb7f6102573cfc901",
+    "target_digest": "bd10fafd6da5fff24fa4eb52e2b2bca72d2ce08f4ade307ccec1b64ff48aeb28"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bikash Bhattacharjya",
+      "Hermie Monterde",
+      "Hiranmoy Pal"
+    ],
+    "locator": "Section Twelve, page thirteen, second question in the paragraph on the path conjecture.",
+    "path": "README.md",
+    "prior_credit": "Bhattacharjya, Monterde and Pal posed the classification question. The arithmetic candidate and finite comparisons are credited to the TrureTuring dossier, which attributes the candidate to its search seat and reports exact parity tests on fifty-four vertices. The fixed TrureTuring theorem refutes the preceding conjecture by a single admissible instance. The dossier records that the uniform classification proof is missing from the delivered declarations.",
+    "revision": "1bb7ebb16b80fcd6fed0246d08a11db1015df71b",
+    "sha256": "d705878d9ca68a99040bb918953fff1347273ade74a482fcb7f6102573cfc901"
+  },
+  "source_digest": "d705878d9ca68a99040bb918953fff1347273ade74a482fcb7f6102573cfc901",
+  "sources": {
+    "README.md": {
+      "sha256": "d705878d9ca68a99040bb918953fff1347273ade74a482fcb7f6102573cfc901"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix.Norms.L2Operator\n\ndef wishpool_target_prop : Prop :=\n  ∀ t r : ℕ, 2 ≤ t → r.Prime → Odd r →\n    let n := 2 ^ t * r - 1\n    ∀ u : Fin n, 2 ^ (t - 1) ∣ u.val + 1 →\n      let A : Matrix (Fin 2 × Fin n) (Fin 2 × Fin n) ℂ :=\n        fun p q =>\n          if p.2.val + 1 = q.2.val ∨ q.2.val + 1 = p.2.val then 1 else 0\n      (∃ τ : ℕ → ℝ,\n        Filter.Tendsto\n          (fun k => ‖NormedSpace.exp ((-(τ k)) • ((-Complex.I) • A)) (0, u) (1, u)‖)\n          Filter.atTop (nhds (1 : ℝ))) ↔\n        2 ^ t ∣ u.val + 1\n",
+    "state": "preparing",
+    "target_digest": "bd10fafd6da5fff24fa4eb52e2b2bca72d2ce08f4ade307ccec1b64ff48aeb28"
+  },
+  "target_id": "proposition"
+}

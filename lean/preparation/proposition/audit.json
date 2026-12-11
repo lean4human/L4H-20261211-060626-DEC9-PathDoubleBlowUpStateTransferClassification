@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "指数二和奇素数三均保留。乘积至少为十二，减一的自然数运算与整数表达一致。",
+      "clause": "path-parameters",
+      "conclusion": "这些条件固定待分类路径族，后续命题对该族中所有合格顶点成立才证明候选。",
+      "definitions": "路径长度参数是二的指数幂乘以奇素数之后减一，对应路径的顶点数。",
+      "dependencies": "仅依赖自然数指数、乘法、减法、素性和奇性。这里无需额外的图谱假设。",
+      "hypotheses": "指数至少为二，素性与奇性同时施加于乘数，因此排除素数二及所有奇合数。",
+      "nonvacuity": "最小参数可取指数二和素数三，所得路径有十一顶点，存在满足资格的顶点。",
+      "quantifiers": "对每个至少为二的整数指数和每个奇素数取一条路径。自然数变量覆盖这些整数的全域。",
+      "scope_and_credit": "原作者在首版第十八页和第二版第十三页使用同一参数族，第二版第八节说明其来源。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两个路径端点均在有限索引的编号范围内。资格只由整除决定，指数减一不会截断。",
+      "clause": "vertex-eligibility",
+      "conclusion": "此条确定分类的输入集合。较高的二次幂出现在后续候选等价式右边。",
+      "definitions": "有限索引从零开始，加一还原一基标签，按同一路径长度给出从一到末点的全体标签。",
+      "dependencies": "依赖有限索引的上界与值，加一之后的整除用自然数解释，与这些正整数标签相符。",
+      "hypotheses": "较低的二次幂整除一基标签是明确的资格条件。素性和指数下界沿用外层前件。",
+      "nonvacuity": "对每个参数都可取标签为较低二次幂或较高二次幂。两者均落在合法范围并通过资格检查。",
+      "quantifiers": "对固定参数量化每个有限索引，再以合格条件作为前件，因而覆盖每个合格顶点。",
+      "scope_and_credit": "第二版例二给出一基路径编号。第八节与后续原问共同给出整除资格。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "连续条件的两项覆盖两个方向，排除环绕边。同一底图顶点的两个副本之间也无直接边。",
+      "clause": "double-blow-up-adjacency",
+      "conclusion": "该矩阵正是二重吹胀的邻接矩阵。目标用同一底图顶点的两个不同副本作为端点。",
+      "definitions": "图的顶点由副本号和底图顶点组成。底图标签相差一时矩阵元为复数一，其余为零。",
+      "dependencies": "采用 Mathlib 的有限复矩阵、有限指标对以及逐项函数定义。原文第二节定义吹胀。",
+      "hypotheses": "每个副本号在零和一之间取值。相邻性只检查两点的底图坐标是否连续。",
+      "nonvacuity": "合格参数保证至少十一底图顶点，所以两个副本和底图的连续顶点均有实际实例。",
+      "quantifiers": "对每个合格的底图顶点，使用固定路径长度构造同一张图。矩阵定义逐对量化顶点。",
+      "scope_and_credit": "副本的直积和邻接关系来自原作者的图定义。形式化用有限索引直接写出邻接矩阵。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "定义包含恰好达到模一的情形，也包含仅渐近趋近模一的情形。序列只须符合振幅极限。",
+      "clause": "real-time-transfer-limit",
+      "conclusion": "左侧的存在式恰表示近完美态转移，滤子从自然数的无穷方向趋向实数一的邻域。",
+      "definitions": "取复矩阵指数中从零副本到一副本的条目之模。实标量与虚数单位前的两个负号给出正号约定。",
+      "dependencies": "依赖复矩阵的范数空间指数、复数模和序列极限。转移定义对应第二版首页与次页。",
+      "hypotheses": "图、顶点和资格来自外层。时刻可取任意实数，原文允许实数序列且只要求振幅模趋于一。",
+      "nonvacuity": "前一猜想的固定见证提供十一顶点路径第四个顶点的真实转移实例，说明左侧可以成立。",
+      "quantifiers": "在每个固定合格三元组内部，存在一个自然数编号的实数时刻序列，趋近条件随序列索引计算。",
+      "scope_and_credit": "作者给出邻接量子游走及转移定义。固定档案用同一约定表达这一已证实例。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小参数下顶点二和四同属资格域，两者的候选整除判据分别为假和真。",
+      "clause": "candidate-equivalence",
+      "conclusion": "双向等价同时要求满足候选判据时发生转移，以及发生转移时必定满足候选判据。",
+      "definitions": "候选判据是顶点的一基编号能被二的指数幂整除。左侧使用前条的近完美态转移定义。",
+      "dependencies": "此条依赖前述邻接游走定义。档案的五十四个有限测试提供候选线索，完整证明仍有缺口。",
+      "hypotheses": "外层保留较低二次幂整除的资格。等价右侧的较高二次幂整除是分类结论的一部分。",
+      "nonvacuity": "每对允许的参数下都存在分别满足和不满足候选判据的合格顶点。两向要求都有输入。",
+      "quantifiers": "在所有满足路径参数和资格条件的三元组上，逐个断言近完美态转移与所给整除条件等价。",
+      "scope_and_credit": "三位原作者提出分类问题。整除候选来自固定档案所记搜索贡献者，单点否证归于前一猜想。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b7114498afb6ea9b6cf29b28ed7ae8c4bcdd02c251c9d2d48148a2350a3d3de9",
+  "repository": "lean4human/L4H-20261211-060626-DEC9-PathDoubleBlowUpStateTransferClassification",
+  "reviewer_operation": "site-review-N3SAEl9UxJ0jciM0rp9Hj9wbUlbjppKtkkA_M87AN_A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "首版第十八页与第二版第十三页均紧接猜想一提出路径的后续分类问题。第二版第八节确定剩余路径族及合格顶点，第一、二节与第四节例二固定量子游走、吹胀和编号。原稿逐项保留路径参数、顶点资格、邻接、两副本端点及实数时刻序列的极限。原稿和 Lean 同时陈述固定档案提出的整除候选的两个方向。原提问归于三位论文作者。有限比较及候选归于固定档案记载的团队贡献。固定否证只为前一猜想提供完整解答。",
+  "source_digest": "d705878d9ca68a99040bb918953fff1347273ade74a482fcb7f6102573cfc901",
+  "target_id": "proposition"
+}
