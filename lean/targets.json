@@ -24,6 +24,30 @@
           "value": "统一的算术充要条件将分类原作者指出的剩余路径图族中每一对符合资格的孪生顶点的近完美态转移。形式化目标采用原文的邻接矩阵和量子游走，并表达固定档案记载的候选整除判据。"
         }
       },
+      "review": {
+        "boundary_cases": "指数二和素数三均被覆盖。路径至少十一顶点，两个自然数减法与原算式一致。两个端点仍在图的顶点范围内，各自依整除资格接受筛选。",
+        "correspondence": {
+          "conclusion": "对每个合格顶点，近完美态转移与其一基标签被较高的二次幂整除同时成立或同时不成立。",
+          "correspondence": "把原问按每个合格顶点的转移行为读作参数分类。冻结题使用固定档案的候选答案，把分类具体化为有双向证明义务的闭命题。",
+          "definitions": "按原文的一基编号构造路径，给每个顶点两份独立副本，按底图邻接取复矩阵，再定义实数时刻的量子游走与转移矩阵元的模。",
+          "hypotheses": "指数至少为二，乘数为奇素数。路径长度由指数和乘数给定。顶点的一基标签限于路径范围，并须被较低的二次幂整除。",
+          "reviewer": "site-review-N3SAEl9UxJ0jciM0rp9Hj9wbUlbjppKtkkA_M87AN_A",
+          "scope": "范围限于原作者独立提出的路径分类后续问。固定反例已触发该后续问。候选成立可给出逐顶点完整分类，候选若被否证仍需确定正确判据。",
+          "source_statement": "三位作者在二〇二三年第一版第十八页提出前一猜想若为假时的路径分类问题，并在二〇二四年第二版第十三页重述。"
+        },
+        "dependencies": "目标仅导入 Mathlib。原文关于量子游走、吹胀和路径编号的定义直接映射到目标。原文谱判据与固定档案作为对应依据。",
+        "domains": "自然数刻画具有原文下界的指数与奇素数，有限索引加一刻画一基顶点。时间序列从自然数到实数，矩阵条目在复数中。",
+        "evidence": {
+          "audit_sha256": "aea64768a9b0ffdf0523755f97186dda42bc523d49e5b02d10b10956d16165ac",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b7114498afb6ea9b6cf29b28ed7ae8c4bcdd02c251c9d2d48148a2350a3d3de9"
+        },
+        "nonvacuity": "指数二、素数三时有十一顶点，标签二和四均满足资格。标签四满足候选条件，并且固定否证中的见证在此顶点发生转移。",
+        "preparer": "site-publication-1bb7ebb16b80fcd6fed0246d08a11db1015df71b",
+        "reviewer": "site-review-N3SAEl9UxJ0jciM0rp9Hj9wbUlbjppKtkkA_M87AN_A",
+        "source_sha256": "d705878d9ca68a99040bb918953fff1347273ade74a482fcb7f6102573cfc901",
+        "target_digest": "bd10fafd6da5fff24fa4eb52e2b2bca72d2ce08f4ade307ccec1b64ff48aeb28"
+      },
       "source": {
         "authors": [
           "Bikash Bhattacharjya",
@@ -36,7 +60,7 @@
         "revision": "1bb7ebb16b80fcd6fed0246d08a11db1015df71b",
         "sha256": "d705878d9ca68a99040bb918953fff1347273ade74a482fcb7f6102573cfc901"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bd10fafd6da5fff24fa4eb52e2b2bca72d2ce08f4ade307ccec1b64ff48aeb28"
     }
   }
